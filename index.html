@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Pomodoro Timer</h1>
+            <p>25 минут работы + выбранный перерыв</p>
+        </header>
+
+        <main class="card">
+            <section class="user-section">
+                <label for="userName">Имя пользователя</label>
+                <input type="text" id="userName" placeholder="Введите имя">
+
+                <label for="taskName">Задание / цель</label>
+                <input type="text" id="taskName" placeholder="Например: подготовка к экзамену">
+            </section>
+
+            <section class="settings">
+                <h2>Перерыв</h2>
+                <div class="break-options">
+                    <label><input type="radio" name="break" value="5" checked> 5 минут</label>
+                    <label><input type="radio" name="break" value="10"> 10 минут</label>
+                    <label><input type="radio" name="break" value="15"> 15 минут</label>
+                </div>
+            </section>
+
+            <section class="timer-section">
+                <div id="modeLabel" class="mode">Работа</div>
+                <div id="timer" class="timer">25:00</div>
+                <div class="progress-wrap">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                <div id="status" class="status">Введите имя, задание и нажмите «Старт»</div>
+            </section>
+
+            <section class="buttons">
+                <button id="startBtn">Старт</button>
+                <button id="stopBtn">Стоп</button>
+                <button id="pauseBtn">Пауза</button>
+                <button id="continueBtn">Продолжить</button>
+            </section>
+        </main>
+
+        <section class="card metro-card">
+            <div class="metro-top">
+                <h2>Метроном</h2>
+                <div class="metro-header-controls">
+                    <label class="metro-enable-wrap">
+                        <input type="checkbox" id="metroEnabled" checked>
+                        <span class="metro-track"></span>
+                        <span class="metro-enable-label">С таймером</span>
+                    </label>
+                    <button id="metroMute" class="mute-btn" title="Звук вкл/выкл">🔊</button>
+                </div>
+            </div>
+
+            <div class="metro-body">
+                <canvas id="metroCanvas"></canvas>
+
+                <div class="metro-controls">
+                    <div class="bpm-number-row">
+                        <input type="number" id="bpmInput" min="40" max="208" value="80">
+                        <span>BPM</span>
+                    </div>
+
+                    <input type="range" id="bpmSlider" min="40" max="208" value="80" class="bpm-slider">
+
+                    <div class="tempo-name" id="tempoLabel">Andante</div>
+
+                    <div class="sound-types">
+                        <label class="sound-opt">
+                            <input type="radio" name="soundType" value="electronic" checked>
+                            <span>⚡ Электронный</span>
+                        </label>
+                        <label class="sound-opt">
+                            <input type="radio" name="soundType" value="mechanical">
+                            <span>⚙️ Механические часы</span>
+                        </label>
+                        <label class="sound-opt">
+                            <input type="radio" name="soundType" value="wood">
+                            <span>🪵 Деревянный блок</span>
+                        </label>
+                        <label class="sound-opt">
+                            <input type="radio" name="soundType" value="bell">
+                            <span>🔔 Колокольчик</span>
+                        </label>
+                    </div>
+
+                    <div class="bpm-presets">
+                        <button class="preset-btn" data-bpm="60">Largo<small>60</small></button>
+                        <button class="preset-btn" data-bpm="90">Andante<small>90</small></button>
+                        <button class="preset-btn" data-bpm="120">Allegro<small>120</small></button>
+                        <button class="preset-btn" data-bpm="160">Vivace<small>160</small></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats card">
+            <div class="stats-header">
+                <h2>Статистика</h2>
+                <button id="clearStatsBtn" class="secondary">Очистить</button>
+            </div>
+
+            <div class="stats-grid">
+                <div>
+                    <span id="todayPomodoros">0</span>
+                    <p>Сегодня</p>
+                </div>
+                <div>
+                    <span id="weekPomodoros">0</span>
+                    <p>Неделя</p>
+                </div>
+                <div>
+                    <span id="monthPomodoros">0</span>
+                    <p>Месяц</p>
+                </div>
+                <div>
+                    <span id="totalPomodoros">0</span>
+                    <p>Всего</p>
+                </div>
+            </div>
+
+            <div class="insight-row">
+                <div class="insight-card">
+                    <div class="insight-icon">🔥</div>
+                    <div><strong id="streakDays">0</strong> дн. подряд</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">🏆</div>
+                    <div>Лучший день<br><strong id="bestDayVal">—</strong></div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">📊</div>
+                    <div>Среднее в день<br><strong id="avgPerDay">0</strong></div>
+                </div>
+            </div>
+
+            <h3>По времени суток</h3>
+            <div id="todChart"></div>
+
+            <h3>По дням недели</h3>
+            <div id="dowChartWrap"></div>
+
+            <h3>Топ задач</h3>
+            <div id="topTasks"></div>
+
+            <h3>По пользователям</h3>
+            <div id="byUser"></div>
+
+            <h3>История сессий</h3>
+            <ul id="taskList"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

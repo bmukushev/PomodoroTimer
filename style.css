@@ -1,0 +1,679 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f4f7fb, #dfe9f3);
+    color: #222;
+}
+
+.app {
+    width: min(900px, 94%);
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 42px;
+}
+
+header p {
+    color: #555;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 22px;
+}
+
+.user-section {
+    display: grid;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.settings h2,
+.stats h2,
+.stats h3 {
+    margin-bottom: 12px;
+}
+
+.break-options {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.break-options label {
+    background: #f1f3f5;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.timer-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.mode {
+    font-size: 22px;
+    font-weight: bold;
+    color: #d9480f;
+}
+
+.timer {
+    font-size: 86px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.status {
+    color: #555;
+    min-height: 24px;
+}
+
+/* ── Progress bar ────────────────────────────────────────── */
+
+.progress-wrap {
+    margin: 6px 14px 16px;
+    background: #eef0f2;
+    border-radius: 8px;
+    height: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 8px;
+    width: 0%;
+    transition: width 0.95s linear, background 0.5s;
+    background: linear-gradient(90deg, #2f9e44, #69db7c);
+}
+
+.progress-bar.break-mode {
+    background: linear-gradient(90deg, #1971c2, #74c0fc);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #2f9e44;
+    color: white;
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#stopBtn {
+    background: #e03131;
+}
+
+#pauseBtn {
+    background: #f08c00;
+}
+
+#continueBtn {
+    background: #1971c2;
+}
+
+.secondary {
+    background: #495057;
+    padding: 10px 12px;
+}
+
+.stats-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stats-grid div {
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+}
+
+.stats-grid span {
+    display: block;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.stats-grid p {
+    margin: 5px 0 0;
+    color: #555;
+}
+
+/* ── Insight row ─────────────────────────────────────── */
+
+.insight-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.insight-card {
+    background: #f8f9fa;
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.insight-icon {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+/* ── Time-of-day chart ───────────────────────────────── */
+
+.tod-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 36px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.tod-label  { font-size: 14px; font-weight: bold; }
+
+.tod-bar-wrap {
+    background: #f1f3f5;
+    border-radius: 8px;
+    height: 18px;
+    overflow: hidden;
+}
+
+.tod-bar {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.4s;
+    min-width: 3px;
+}
+
+.tod-count {
+    text-align: right;
+    font-weight: bold;
+    font-size: 14px;
+    color: #555;
+}
+
+/* ── Day-of-week chart ───────────────────────────────── */
+
+.dow-chart {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    height: 110px;
+    margin-bottom: 4px;
+}
+
+.dow-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.dow-count {
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+    height: 16px;
+    line-height: 16px;
+}
+
+.dow-bar-wrap {
+    flex: 1;
+    width: 80%;
+    background: #f1f3f5;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.dow-bar {
+    width: 100%;
+    background: linear-gradient(180deg, #2f9e44, #69db7c);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.4s;
+    min-height: 3px;
+}
+
+.dow-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+    margin-top: 4px;
+}
+
+/* ── Shared rank rows (tasks & users) ─────────────────── */
+
+.rank-row {
+    display: grid;
+    grid-template-columns: 36px 1fr 56px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.rank-num {
+    font-weight: bold;
+    color: #aaa;
+    font-size: 14px;
+    text-align: center;
+}
+
+.rank-info  { min-width: 0; }
+
+.rank-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rank-bar-wrap {
+    background: #f1f3f5;
+    border-radius: 6px;
+    height: 7px;
+    overflow: hidden;
+}
+
+.rank-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #1971c2, #74c0fc);
+    border-radius: 6px;
+    transition: width 0.4s;
+    min-width: 3px;
+}
+
+.user-bar {
+    background: linear-gradient(90deg, #7048e8, #b197fc);
+}
+
+.rank-val {
+    text-align: right;
+    font-size: 13px;
+    color: #555;
+    white-space: nowrap;
+}
+
+/* ── User avatar ─────────────────────────────────────── */
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #7048e8, #b197fc);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* ── Session history list ─────────────────────────────── */
+
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#taskList li {
+    background: #f1f3f5;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    line-height: 1.4;
+}
+
+.task-date {
+    display: block;
+    color: #666;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.empty-msg {
+    color: #aaa;
+    font-size: 14px;
+    font-style: italic;
+    margin: 0;
+    list-style: none;
+}
+
+/* ── Metronome ───────────────────────────────────────────── */
+
+.metro-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+/* Toggle switch + mute row */
+.metro-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.metro-enable-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.metro-enable-wrap input[type="checkbox"] { display: none; }
+
+.metro-track {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background: #dee2e6;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.metro-track::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    transition: left 0.2s;
+}
+
+.metro-enable-wrap input:checked ~ .metro-track            { background: #2f9e44; }
+.metro-enable-wrap input:checked ~ .metro-track::after     { left: 23px; }
+
+.metro-enable-label { font-size: 14px; font-weight: bold; }
+
+/* Mute button — override global button styles */
+.metro-card .mute-btn {
+    background: #f1f3f5;
+    color: #333;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 20px;
+    font-weight: normal;
+    line-height: 1;
+    transition: background 0.15s;
+}
+.metro-card .mute-btn:hover          { background: #dee2e6; transform: none; }
+.metro-card .mute-btn.muted          { background: #ffe3e3; }
+
+/* Sound type selector */
+.sound-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.sound-opt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: #f1f3f5;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1.5px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+    line-height: 1.3;
+}
+
+.sound-opt input[type="radio"] { display: none; }
+
+.sound-opt:has(input:checked) {
+    background: #fff3eb;
+    border-color: #d9480f;
+    color: #c92a2a;
+}
+
+.sound-opt:hover:not(:has(input:checked)) { background: #e9ecef; }
+
+.metro-body {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#metroCanvas {
+    width: 280px;
+    height: 300px;
+    border-radius: 18px;
+    background: #f1f3f5;
+    display: block;
+    flex-shrink: 0;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.metro-controls {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bpm-number-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.bpm-number-row input[type="number"] {
+    width: 100px;
+    font-size: 54px;
+    font-weight: bold;
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: #222;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.bpm-number-row input[type="number"]::-webkit-outer-spin-button,
+.bpm-number-row input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.bpm-number-row span {
+    font-size: 20px;
+    color: #aaa;
+    font-weight: bold;
+}
+
+.bpm-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    background: #dee2e6;
+}
+
+.bpm-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #d9480f;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(217,72,15,0.4);
+    transition: transform 0.1s;
+}
+
+.bpm-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+.bpm-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #d9480f;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(217,72,15,0.4);
+}
+
+.tempo-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d9480f;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    min-height: 32px;
+}
+
+.bpm-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.preset-btn {
+    background: #f1f3f5;
+    color: #333;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 10px 6px 8px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s, transform 0.12s;
+}
+
+.preset-btn:hover {
+    background: #dee2e6;
+    transform: translateY(-2px);
+}
+
+.preset-btn small {
+    font-size: 14px;
+    color: #888;
+    font-weight: normal;
+}
+
+@media (max-width: 650px) {
+    .app {
+        width: 96%;
+        padding: 16px 0;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .timer {
+        font-size: 58px;
+    }
+
+    .buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .insight-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 390px) {
+    .buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .timer {
+        font-size: 48px;
+    }
+}
