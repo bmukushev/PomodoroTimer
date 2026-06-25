@@ -15,11 +15,14 @@
 
         <main class="card">
             <section class="user-section">
-                <label for="userName">Имя пользователя</label>
-                <input type="text" id="userName" placeholder="Введите имя">
-
-                <label for="taskName">Задание / цель</label>
-                <input type="text" id="taskName" placeholder="Например: подготовка к экзамену">
+                <label for="taskName">Задание</label>
+                <select id="taskName">
+                    <option value="Reading">Reading</option>
+                    <option value="CS">CS</option>
+                    <option value="Qaz">Qaz</option>
+                    <option value="Writing">Writing</option>
+                    <option value="Other">Other</option>
+                </select>
             </section>
 
             <section class="settings">
@@ -29,6 +32,14 @@
                     <label><input type="radio" name="break" value="10"> 10 минут</label>
                     <label><input type="radio" name="break" value="15"> 15 минут</label>
                 </div>
+                <div class="clock-toggle">
+                    <label class="metro-enable-wrap">
+                        <input type="checkbox" id="clockEnabled" checked>
+                        <span class="metro-track"></span>
+                        <span class="metro-enable-label">Звук часов</span>
+                    </label>
+                    <button id="clockMute" class="mute-btn" title="Громкость">🔊</button>
+                </div>
             </section>
 
             <section class="timer-section">
@@ -37,7 +48,7 @@
                 <div class="progress-wrap">
                     <div id="progressBar" class="progress-bar"></div>
                 </div>
-                <div id="status" class="status">Введите имя, задание и нажмите «Старт»</div>
+                <div id="status" class="status">Выберите задание и нажмите «Старт»</div>
             </section>
 
             <section class="buttons">
@@ -48,59 +59,24 @@
             </section>
         </main>
 
-        <section class="card metro-card">
-            <div class="metro-top">
-                <h2>Метроном</h2>
-                <div class="metro-header-controls">
-                    <label class="metro-enable-wrap">
-                        <input type="checkbox" id="metroEnabled" checked>
-                        <span class="metro-track"></span>
-                        <span class="metro-enable-label">С таймером</span>
-                    </label>
-                    <button id="metroMute" class="mute-btn" title="Звук вкл/выкл">🔊</button>
+        <audio id="clockAudio" src="clock.mp3" loop></audio>
+
+        <section class="card sheets-card">
+            <div class="sheets-top">
+                <h2>Google Sheets</h2>
+                <div class="sheets-status-row">
+                    <span id="sheetsDot" class="sheets-dot sheets-dot--off"></span>
+                    <span id="sheetsStatusText">Не подключено</span>
                 </div>
             </div>
-
-            <div class="metro-body">
-                <canvas id="metroCanvas"></canvas>
-
-                <div class="metro-controls">
-                    <div class="bpm-number-row">
-                        <input type="number" id="bpmInput" min="40" max="208" value="80">
-                        <span>BPM</span>
-                    </div>
-
-                    <input type="range" id="bpmSlider" min="40" max="208" value="80" class="bpm-slider">
-
-                    <div class="tempo-name" id="tempoLabel">Andante</div>
-
-                    <div class="sound-types">
-                        <label class="sound-opt">
-                            <input type="radio" name="soundType" value="electronic" checked>
-                            <span>⚡ Электронный</span>
-                        </label>
-                        <label class="sound-opt">
-                            <input type="radio" name="soundType" value="mechanical">
-                            <span>⚙️ Механические часы</span>
-                        </label>
-                        <label class="sound-opt">
-                            <input type="radio" name="soundType" value="wood">
-                            <span>🪵 Деревянный блок</span>
-                        </label>
-                        <label class="sound-opt">
-                            <input type="radio" name="soundType" value="bell">
-                            <span>🔔 Колокольчик</span>
-                        </label>
-                    </div>
-
-                    <div class="bpm-presets">
-                        <button class="preset-btn" data-bpm="60">Largo<small>60</small></button>
-                        <button class="preset-btn" data-bpm="90">Andante<small>90</small></button>
-                        <button class="preset-btn" data-bpm="120">Allegro<small>120</small></button>
-                        <button class="preset-btn" data-bpm="160">Vivace<small>160</small></button>
-                    </div>
-                </div>
+            <label for="sheetsUrlInput">URL веб-приложения</label>
+            <div class="sheets-input-row">
+                <input type="url" id="sheetsUrlInput"
+                       placeholder="https://script.google.com/macros/s/…/exec">
+                <button id="sheetsConnectBtn" class="secondary">Подключить</button>
+                <button id="sheetsDisconnectBtn" class="sheets-disconnect-btn">✕</button>
             </div>
+            <div id="sheetsError" class="sheets-error"></div>
         </section>
 
         <section class="stats card">
@@ -151,9 +127,6 @@
 
             <h3>Топ задач</h3>
             <div id="topTasks"></div>
-
-            <h3>По пользователям</h3>
-            <div id="byUser"></div>
 
             <h3>История сессий</h3>
             <ul id="taskList"></ul>

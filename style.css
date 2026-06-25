@@ -46,12 +46,22 @@ label {
     font-weight: bold;
 }
 
-input[type="text"] {
+input[type="text"],
+select {
     width: 100%;
     padding: 14px;
     border: 1px solid #ccc;
     border-radius: 12px;
     font-size: 16px;
+    background: #fff;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%23666' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
 }
 
 .settings h2,
@@ -403,20 +413,94 @@ button:disabled {
     list-style: none;
 }
 
-/* ── Metronome ───────────────────────────────────────────── */
+/* ── Google Sheets card ──────────────────────────────────── */
 
-.metro-top {
+.sheets-card { padding: 20px 24px; }
+
+.sheets-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
-/* Toggle switch + mute row */
-.metro-header-controls {
+.sheets-top h2 { margin: 0; }
+
+.sheets-status-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 7px;
+    font-size: 13px;
+    color: #555;
+    font-weight: bold;
+}
+
+.sheets-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background 0.3s;
+}
+
+.sheets-dot--off        { background: #adb5bd; }
+.sheets-dot--connecting { background: #f08c00; animation: dot-pulse 0.9s ease-in-out infinite; }
+.sheets-dot--ok         { background: #2f9e44; }
+.sheets-dot--error      { background: #e03131; }
+
+@keyframes dot-pulse {
+    0%,100% { opacity: 1; }
+    50%     { opacity: 0.25; }
+}
+
+.sheets-input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.sheets-input-row input[type="url"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.sheets-input-row input[type="url"]:focus { border-color: #1971c2; }
+
+#sheetsDisconnectBtn {
+    background: #f1f3f5;
+    color: #868e96;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-weight: normal;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+#sheetsDisconnectBtn:hover { background: #ffe3e3; color: #c92a2a; transform: none; }
+
+.sheets-error {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #e03131;
+    min-height: 16px;
+}
+
+/* ── Clock sound toggle ──────────────────────────────────── */
+
+.clock-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
 }
 
 .metro-enable-wrap {
@@ -450,13 +534,12 @@ button:disabled {
     transition: left 0.2s;
 }
 
-.metro-enable-wrap input:checked ~ .metro-track            { background: #2f9e44; }
-.metro-enable-wrap input:checked ~ .metro-track::after     { left: 23px; }
+.metro-enable-wrap input:checked ~ .metro-track        { background: #2f9e44; }
+.metro-enable-wrap input:checked ~ .metro-track::after { left: 23px; }
 
 .metro-enable-label { font-size: 14px; font-weight: bold; }
 
-/* Mute button — override global button styles */
-.metro-card .mute-btn {
+.mute-btn {
     background: #f1f3f5;
     color: #333;
     border-radius: 10px;
@@ -465,176 +548,11 @@ button:disabled {
     font-weight: normal;
     line-height: 1;
     transition: background 0.15s;
-}
-.metro-card .mute-btn:hover          { background: #dee2e6; transform: none; }
-.metro-card .mute-btn.muted          { background: #ffe3e3; }
-
-/* Sound type selector */
-.sound-types {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-}
-
-.sound-opt {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px 10px;
-    border-radius: 10px;
-    background: #f1f3f5;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    border: 1.5px solid transparent;
-    transition: background 0.15s, border-color 0.15s;
-    user-select: none;
-    line-height: 1.3;
-}
-
-.sound-opt input[type="radio"] { display: none; }
-
-.sound-opt:has(input:checked) {
-    background: #fff3eb;
-    border-color: #d9480f;
-    color: #c92a2a;
-}
-
-.sound-opt:hover:not(:has(input:checked)) { background: #e9ecef; }
-
-.metro-body {
-    display: flex;
-    gap: 32px;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-#metroCanvas {
-    width: 280px;
-    height: 300px;
-    border-radius: 18px;
-    background: #f1f3f5;
-    display: block;
-    flex-shrink: 0;
-    box-shadow: inset 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.metro-controls {
-    flex: 1;
-    min-width: 200px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.bpm-number-row {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-}
-
-.bpm-number-row input[type="number"] {
-    width: 100px;
-    font-size: 54px;
-    font-weight: bold;
     border: none;
-    background: transparent;
-    padding: 0;
-    color: #222;
-    outline: none;
-    -moz-appearance: textfield;
-}
-
-.bpm-number-row input[type="number"]::-webkit-outer-spin-button,
-.bpm-number-row input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-.bpm-number-row span {
-    font-size: 20px;
-    color: #aaa;
-    font-weight: bold;
-}
-
-.bpm-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    outline: none;
     cursor: pointer;
-    background: #dee2e6;
 }
+.mute-btn:hover { background: #dee2e6; transform: none; }
 
-.bpm-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #d9480f;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(217,72,15,0.4);
-    transition: transform 0.1s;
-}
-
-.bpm-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
-
-.bpm-slider::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #d9480f;
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 2px 8px rgba(217,72,15,0.4);
-}
-
-.tempo-name {
-    font-size: 24px;
-    font-weight: bold;
-    color: #d9480f;
-    font-style: italic;
-    letter-spacing: 0.02em;
-    min-height: 32px;
-}
-
-.bpm-presets {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-}
-
-.preset-btn {
-    background: #f1f3f5;
-    color: #333;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 10px 6px 8px;
-    border-radius: 12px;
-    text-align: center;
-    line-height: 1;
-    cursor: pointer;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    transition: background 0.15s, transform 0.12s;
-}
-
-.preset-btn:hover {
-    background: #dee2e6;
-    transform: translateY(-2px);
-}
-
-.preset-btn small {
-    font-size: 14px;
-    color: #888;
-    font-weight: normal;
-}
 
 @media (max-width: 650px) {
     .app {
